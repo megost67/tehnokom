@@ -1,0 +1,311 @@
+diff --git a/main.js b/main.js
+index 2fc12a9..cd98bd8 100644
+--- a/main.js
++++ b/main.js
+@@ -1,3 +1,243 @@
++// Only published differences are read here. The static catalogue remains usable offline.
++(() => {
++ 'use strict';
++ if (!/^https?:$/.test(location.protocol)) return;
++ const endpoint='https://tehnokom-admin.jadesnail32.chatgpt.site';
++ const meta={"professionalnaya-pena":[23,136,194,0],"bytovaya-pena":[17,132,181,0],"kley-pena":[21,116,145,0],"ochistitel":[28,137,164,0],"panel-dlya-otkosov":[27,207,262,1],"brendirovannaya-panel":[29,162,247,0],"p-profil-sp":[32,150,177,0],"f-profil-sp":[31,141,215,0],"podstavochnyy-profil":[27,175,179,0],"podokonnik":[23,158,187,0],"zaglushka-podokonnika":[18,119,143,0],"soedinitel-podokonnikov":[27,106,141,0],"kronshteyn-podokonnika":[23,118,127,0],"okonnyy-otliv":[34,157,177,0],"ramochnaya-setka":[25,177,234,0],"polotno":[19,157,178,0],"ramnyy-profil":[24,145,196,0],"impost":[21,150,203,0],"ugolok-setki-pvh":[19,140,166,0],"ugolok-setki-metall":[19,135,164,0],"kreplenie-imposta":[20,154,181,0],"shnur-setki":[20,124,147,0],"rolik-dlya-zakatki":[26,154,201,0],"ruchka-setki-pvh":[13,147,183,0],"ruchka-setki-metall":[10,134,170,0],"ruchka-balkonnaya-uzkaya":[19,161,214,0],"ruchka-balkonnaya-shirokaya":[19,143,191,0],"pritvor-balkonnoy-dveri":[19,93,123,0],"derzhateli-setki-pvh":[16,125,163,0],"derzhateli-setki-metall":[16,134,202,0],"petlya-setki-belaya":[26,150,176,0],"petlya-setki-metall":[18,131,154,0],"magnitnyy-derzhatel":[27,136,162,0],"ugol-s-plenkoy":[22,141,194,0],"sistema-otk":[26,179,194,0],"profil-ramy":[24,117,155,0],"vertikalnaya-stvorka-steklo":[18,83,155,0],"gorizontalnaya-stvorka-steklo":[18,139,205,0],"gorizontalnaya-stvorka-paket":[17,138,216,0],"vertikalnaya-stvorka-paket":[17,82,166,0],"otk-kr100":[31,171,210,0],"otk-st100":[30,153,190,0],"otk-rp1":[29,113,146,0],"otk-felt76":[16,132,147,0],"otk-r16":[22,131,158,0],"otk-r02":[22,126,153,0],"otk-center":[25,135,164,0],"otk-k1":[24,140,178,0],"otk-m2":[22,144,184,0],"otk-c1":[15,108,143,0],"otk-c2":[23,147,196,0],"otk-rail":[17,112,146,0],"otk-felt712":[17,128,144,0],"otk-r3":[26,108,129,0],"otk-mp100":[23,127,173,0],"listovoy-pvh":[36,133,199,0],"baget-pvh":[33,244,542,0],"vagonka-pvh-belaya":[12,155,176,0],"montazhnaya-reyka":[25,180,222,0],"soedinitelnyy-profil":[23,139,175,0],"potolochnyy-plintus":[32,162,191,0],"p-profil-otdelka":[33,136,191,0],"ugol-vnutrenniy":[27,111,141,0],"ugol-naruzhnyy":[25,94,122,0],"f-profil-otdelka":[37,133,241,0],"ugol-pvh-ekstrudirovannyy":[27,145,190,0],"nashchelnik":[29,152,196,0],"klipsa-nashchelnika":[17,126,154,0],"ugol-dlya-shtukaturki":[16,149,219,0],"ugol-s-mayakom":[16,168,249,0],"ugol-dlya-mokroy-shtukaturki":[9,159,205,0],"shtukaturnyy-mayak":[10,109,180,0],"primykayushchiy-profil-s-setkoy":[12,132,191,0],"arochnyy-ugolok":[9,134,193,0],"ugolok-s-setkoy":[21,147,204,0],"grebenka-okonnaya":[14,146,187,0],"nashchelnik-samokleyashchiysya":[29,152,194,0],"montazhnaya-lenta":[35,194,223,0],"aktihim-5":[17,243,323,0],"aktihim-10":[17,221,279,0],"aktihim-20":[14,301,422,0],"aktihim-60":[13,375,484,0],"kley-cosmo-ca-500-200":[22,109,147,0],"kley-goldifoam":[22,171,217,0],"germetiki":[20,174,225,0],"dyubel-gvozd":[26,119,119,1],"samorezy":[24,124,124,1],"ramnyy-dyubel":[25,129,129,1],"shurupy-po-betonu":[26,144,144,1],"ankernye-plastiny":[24,131,168,0],"rikhtovochnye-plastiny":[17,152,152,1],"klyaymery-pod-gvozd":[21,229,320,0],"klyaymery-bystrogo-montazha":[21,186,258,0],"ugolki-plintusa":[44,163,242,0],"montazhnye-klinya":[32,163,195,0],"konstruktsionnaya-panel":[25,195,196,0],"sendvich-pvh-otdelka":[27,177,200,1],"sip-panel":[28,166,167,0],"kanistra-1-klassika":[18,210,287,0],"kanistra-1-prime":[18,128,187,0],"kanistra-1-stayl-nf":[18,144,221,0],"kanistra-1-stayl-sf":[18,137,224,0],"kanistra-1-tehno":[18,152,229,0],"kanistra-2-7-prime":[20,167,229,0],"kanistra-2-7-stayl":[20,154,216,0],"kanistra-3-stayl":[18,128,184,0],"kanistra-3-tehno":[18,131,173,0],"kanistra-4-5-prime":[20,169,231,0],"kanistra-4-5-stayl":[30,166,234,0],"kanistra-4-5-tehno":[20,137,186,0],"kanistra-4-7-stayl":[30,174,204,0],"kanistra-5-prime":[28,154,221,0],"kanistra-5-stayl":[28,191,276,0],"kanistra-5-tehno":[18,125,185,0],"kanistra-5-shtabeliruemaya":[18,220,282,0],"kanistra-5-shtabeliruemaya-novaya":[28,185,257,0],"kanistra-9-prime":[31,176,216,0],"kanistra-9-stayl":[28,136,170,0],"kanistra-9-tehno":[31,154,194,0],"kanistra-10-klassika":[19,216,296,0],"kanistra-10-prime":[29,183,257,0],"kanistra-10-stayl":[29,149,213,0],"kanistra-10-tehno":[19,153,214,0],"kanistra-10-shtabeliruemaya":[22,156,217,0],"kanistra-10-shtabeliruemaya-novaya":[22,184,284,0],"butylka-0-45-k":[21,148,201,0],"butylka-0-5-k":[20,146,198,0],"butylka-0-9-k":[20,119,170,0],"butylka-1-k":[18,136,185,0],"kryshka-28":[14,157,207,0],"kryshka-38":[17,157,206,0],"kryshka-45":[12,198,260,0],"kryshka-50-teleskop":[15,164,198,0],"kryshka-55":[24,172,239,0]};
++ const slugOf=url=>/(?:^|\/)produkt\/([a-z0-9-]+)\/?(?:index\.html)?(?:[?#].*)?$/.exec(url)?.[1];
++ const photoPath=/^\/photo\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
++ const nonempty=s=>typeof s==='string' && s.trim().length>0;
++ const node=(tag,text,cls)=>{
++   const el=document.createElement(tag);
++   if(text!=null)el.textContent=text;
++   if(cls)el.className=cls;
++   return el;
++ };
++ // Never use server strings as markup, selectors, arbitrary URLs or variant IDs.
++ function validate(products){
++   if(!products||typeof products!=='object'||Array.isArray(products))return null;
++   const safe=new Map();
++   for(const [key,edits] of Object.entries(products)){
++     if(!Object.hasOwn(meta,key)||!edits||typeof edits!=='object')continue;
++     const item={};
++     for(const field of ['title','short','text'])if(nonempty(edits[field]))item[field]=edits[field];
++     const {photo,specs}=edits;
++     if(typeof photo==='string'&&photo.startsWith(endpoint)&&photoPath.test(photo.slice(endpoint.length)))item.photo=photo;
++     if(Array.isArray(specs)&&specs.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(nonempty))){
++       item.specs=specs;
++     }
++     if(Object.keys(item).length)safe.set(key,item);
++   }
++   return safe;
++ }
++
++ let published=new Map(), baselineIndex;
++ const undo=[];
++ const restore=()=>{while(undo.length)undo.pop()()};
++ function replace(el,...children){
++   if(!el)return;
++   const old=[...el.childNodes];
++   undo.push(()=>el.replaceChildren(...old));
++   el.replaceChildren(...children);
++ }
++ function attr(el,key,value){
++   if(!el)return;
++   const old=el.getAttribute(key);
++   undo.push(()=>old===null?el.removeAttribute(key):el.setAttribute(key,old));
++   el.setAttribute(key,value);
++ }
++ function add(parent,el,before=null){
++   parent.insertBefore(el,before);
++   undo.push(()=>el.remove());
++ }
++ function picture(img,url){
++   if(!img||!url)return;
++   const old=img.getAttribute('src');
++   const fallback=()=>{if(img.getAttribute('src')===url)img.src=old};
++   undo.push(()=>img.removeEventListener('error',fallback));
++   img.addEventListener('error',fallback,{once:true});
++   attr(img,'referrerpolicy','no-referrer');
++   attr(img,'src',url);
++ }
++ // Rebuild only the editable parts of an index row. Preserve all original synonyms,
++ // type codes, sheet formats and variant labels needed by the search logic.
++ function index(){
++   if(!window.technokomIndex||(!published.size&&!baselineIndex))return;
++   baselineIndex??=window.technokomIndex;
++   window.technokomIndex=baselineIndex.map(row=>{
++     const [title,group,url,art,extra]=row;
++     const key=slugOf(url), p=published.get(key);
++     if(!p)return row;
++     const [a,b,c]=meta[key];
++     const short=p.short??extra.slice(0,a);
++     const text=p.text??extra.slice(a+1,b);
++     const values=p.specs?p.specs.map(r=>r[1]).join(' '):extra.slice(b+1,c);
++     const caption=p.short?short+(group.endsWith(' · По чертежу')?' · По чертежу':''):group;
++     // Keep the original neck selector for search even when the visible caption changes.
++     return [p.title??title,caption,url,art,short+' '+text+' '+values+extra.slice(c),group];
++   });
++ }
++ function resultPhoto(img,url,picture,art){
++   const photo=published.get(slugOf(url))?.photo;
++   if(!photo||picture!==art)return;
++   const saved=img.src;
++   img.referrerPolicy='no-referrer';
++   img.addEventListener('error',()=>{img.src=saved},{once:true});
++   img.src=photo;
++ }
++ window.technokomPublished={index,resultPhoto};
++
++ function tile(link,p){
++   if(p.title)replace(link.querySelector('.card-copy h2,.card-copy h3,.cap-link span,.todo b'),p.title);
++   const img=link.querySelector('img');
++   if(p.photo&&!link.querySelector('canvas'))picture(img,p.photo);
++   const info=link.querySelector('.card-copy>span');
++   if(!info)return;
++   const specs=new Map(p.specs);
++   if(link.querySelector('.litres')){
++     // Keep the dedicated capacity badge and the diameter filter independent of copy.
++     if(!p.short&&!p.specs)return;
++     const line=p.short?.replace(/^[\d,.]+\s*л\s*·\s*/i,'')||info.firstChild?.textContent||'';
++     const labels=[line];
++     for(const [field,cls,prefix] of [['Масса тары','weight',''],['В упаковке','pack-count','В упаковке ']]){
++       const value=p.specs?specs.get(field):info.querySelector('.'+cls)?.textContent;
++       if(value)labels.push(node('span',(p.specs?prefix:'')+value,cls));
++     }
++     replace(info,...labels);
++   }else if(p.short||p.specs&&info.querySelector('.cleaner-volume')){
++     const labels=[p.short??info.firstChild?.textContent??''];
++     const volume=info.querySelector('.cleaner-volume');
++     if(volume)labels.push(node('span',specs.get('Объём')??volume.textContent,'cleaner-volume'));
++     replace(info,...labels);
++   }
++ }
++ function updateTable(article,specs){
++   const menu=article.querySelector('.sheet-sizes');
++   let heading=article.querySelector('h2.smalltitle'),dl=article.querySelector('dl.props');
++   if(!specs.length){
++     attr(dl,'hidden','');
++     if(!menu)attr(heading,'hidden','');
++     return;
++   }
++   const before=menu||article.querySelector('.notice,.footnote,.order');
++   if(!heading)add(article,node('h2','Характеристики','smalltitle'),before);
++   if(!dl){dl=node('dl',null,'props');add(article,dl,before)}
++   replace(dl,...specs.map(([k,v])=>{
++     const row=node('div');
++     row.append(node('dt',k),node('dd',v));
++     return row;
++   }));
++ }
++ function extraPhoto(media,title,url){
++   // The original poster, canvas and all native 3D controls remain untouched.
++   const trigger=node('button',null,'textlink published-photo');
++   trigger.type='button';
++   trigger.dataset.open='product-photo';
++   trigger.setAttribute('aria-haspopup','dialog');
++   const thumb=node('img');
++   thumb.width=64;thumb.height=64;thumb.alt='';thumb.referrerPolicy='no-referrer';
++   thumb.addEventListener('error',()=>trigger.remove(),{once:true});
++   thumb.src=url;
++   trigger.append(thumb,'Фото товара');
++   const tpl=node('template');
++   tpl.id='product-photo';
++   const gallery=node('div',null,'sample-gallery'),preview=node('div',null,'sample-preview');
++   const full=node('img');
++   full.alt=title;full.referrerPolicy='no-referrer';full.src=url;
++   preview.append(full);
++   gallery.append(node('h2',title),preview);
++   tpl.content.append(gallery);
++   add(media,tpl);
++   add(media,trigger,media.querySelector(':scope > .footnote'));
++ }
++ function details(key,p){
++   const article=document.querySelector('.product article'),media=document.querySelector('.product .media');
++   if(!article||!media)return;
++   const heading=article.querySelector('h1'), copy=article.querySelector('.copy');
++   const old=heading.textContent,title=p.title||old;
++   if(p.title){
++     replace(heading,title);
++     replace(document.querySelector('title'),title+' — Техноком');
++     replace(document.querySelector('.crumbs [aria-current]'),title);
++     replace(document.querySelector('template#price')?.content.querySelector('.selection'),title);
++     replace(document.querySelector('dialog .selection'),title);
++     const img=media.querySelector('.visual img');
++     if(img?.alt.startsWith(old))attr(img,'alt',title+img.alt.slice(old.length));
++   }
++   if(p.text)replace(copy,p.text);
++   if(p.title||p.text)attr(document.querySelector('meta[name=description]'),'content',title+'. '+copy.textContent.slice(0,126));
++   const ld=document.querySelector('script[type="application/ld+json"]');
++   const product=ld&&JSON.parse(ld.textContent);
++   if(p.specs){
++     const n=meta[key][3];
++     const fixed=n?product.additionalProperty.slice(-n):[];
++     const specs=p.specs.filter(([k])=>!fixed.some(f=>f.name===k));
++     const rows=[...specs,...fixed.map(f=>[f.name,f.value])];
++     if(product)product.additionalProperty=rows.map(([name,value])=>({'@type':'PropertyValue',name,value}));
++     if(article.querySelector('.sheet-sizes'))rows.pop();
++     updateTable(article,rows);
++   }
++   if(p.photo){
++     if(media.querySelector('canvas')){
++       extraPhoto(media,title,p.photo);
++       if(product)product.image=product.image?[product.image,p.photo]:p.photo;
++     }else{
++       picture(media.querySelector('.visual img'),p.photo);
++       if(product)product.image=p.photo;
++     }
++   }
++   if(product){
++     product.name=title;
++     product.description=copy.textContent;
++     replace(ld,JSON.stringify(product).replaceAll('<','\\u003c'));
++   }
++ }
++ function apply(next){
++   restore();
++   published=next;
++   if(published.size){
++     for(const link of document.querySelectorAll('a.item-card,a.cap-link,a.todo')){
++       const p=published.get(slugOf(link.pathname));
++       if(p)tile(link,p);
++     }
++     const key=slugOf(location.pathname);
++     if(published.has(key))details(key,published.get(key));
++   }
++   index();
++   document.querySelector('dialog[open] input[type=search]')?.dispatchEvent(new Event('input'));
++ }
++ let busy=false,pending=false;
++ async function refresh(){
++   if(document.hidden||!/^https?:\/\//.test(endpoint))return;
++   if(busy){pending=true;return}
++   busy=true;
++   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
++   try{
++     const response=await fetch(endpoint+'/published.json',{credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
++     if(!response.ok)return;
++     const next=validate((await response.json()).products);
++     if(next&&JSON.stringify([...next])!==JSON.stringify([...published])){
++       try{apply(next)}catch{restore();published=new Map();index()}
++     }
++   }catch{/* The full local version stays available if the update service is offline. */}
++   finally{
++     clearTimeout(timer);
++     busy=false;
++     if(pending){pending=false;refresh()}
++   }
++ }
++ refresh();
++ // Returning from another tab can fire visibilitychange and focus together.
++ let timer;
++ function resume(){
++   clearTimeout(timer);
++   if(!document.hidden)timer=setTimeout(refresh,40);
++ }
++ window.addEventListener('pageshow',event=>{if(event.persisted)resume()});
++ window.addEventListener('focus',resume);
++ document.addEventListener('visibilitychange',resume);
++})();
++
+ (() => {
+  'use strict';
+  const base = document.body.dataset.root;
+@@ -33,7 +273,7 @@
+      const volume=q.match(/(?:^| )(\d+(?:,\d+)?) (?:л|литр[а-я]*)(?: |$)/);
+      const isCap=/^(?:крышк|пробк)/.test(q);
+      const isCan=!isCap&&/канистр/.test(q);
+-     const score=([name,group,url,,extra])=>{
++     const score=([name,group,url,,extra,originalGroup=group])=>{
+         const title=clean(name), body=clean(name+' '+group+' '+extra);
+         if(format&&extra.includes('форматы листа')&&!extra.includes(format[1]+' × '+format[2]))return -1;
+         if(fitting&&!matchedSize(extra))return -1;
+@@ -42,7 +282,7 @@
+         if(isCan && !title.includes('канистр'))return -1;
+         if(isCap && !title.includes('крышк'))return -1;
+         const diameter=q.match(/(?:^| )(28|38|45|50|55)(?: мм)?(?: |$)/);
+-        if(diameter&&url.startsWith('produkt/')&&/(канистр|бутылк)/.test(title)&&!clean(group).split(' ').includes(diameter[1]))return -1;
++        if(diameter&&url.startsWith('produkt/')&&/(канистр|бутылк)/.test(title)&&!clean(originalGroup).split(' ').includes(diameter[1]))return -1;
+         let points=title.startsWith(q)?12:0;
+         for(const t of tokens){
+           const word=/^литр/.test(t)?'л':t.length>4 && /[а-я]$/.test(t)?t.slice(0,-1):t;
+@@ -58,12 +298,12 @@
+        const p=document.createElement('p');p.textContent='Ничего не нашли. Попробуйте другое название или объём.';list.append(p);
+        const reset=document.createElement('button');reset.className='textlink';reset.textContent='Сбросить поиск';reset.onclick=()=>{input.value='';render();input.focus()};list.append(reset);return;
+      }
+-     for(const [name,group,url,picture,extra] of found){
++     for(const [name,group,url,picture,extra,originalGroup=group] of found){
+        let art=picture;
+        const a=document.createElement('a'),img=document.createElement('img'),label=document.createElement('span'),small=document.createElement('small');
+        a.href=base+url;
+        const fit=q.match(/(?:^| )(38|50|55)(?: мм)?(?: |$)/);
+-       const necks=group.match(/(\d+) или (\d+) мм/);
++       const necks=originalGroup.match(/(\d+) или (\d+) мм/);
+        if(fit&&necks&&necks.slice(1).includes(fit[1]))a.href+='?neck='+fit[1];
+        if(format&&extra.includes('форматы листа'))a.href+='?format='+format[1]+'x'+format[2];
+        if(picture==='assets/foam-pro.webp'&&tokens.includes('65')){
+@@ -100,6 +340,7 @@
+          }else if(/бел[а-я]+/.test(q))a.href+='?color=white';
+        }
+        img.src=base+art;img.loading='lazy';img.alt='';
++       window.technokomPublished?.resultPhoto(img,url,picture,art);
+        label.textContent=name;small.textContent=group;
+        label.append(small);a.append(img,label);list.append(a);
+      }
+@@ -110,7 +351,7 @@
+      if(evt.key==='Enter')list.querySelector('a')?.click();
+      if(evt.key==='ArrowDown'){evt.preventDefault();list.querySelector('a')?.focus()}
+    });
+-   try{await script('search.js');render()}catch{list.textContent='Не удалось загрузить список. Откройте каталог через меню.'}
++   try{await script('search.js');window.technokomPublished?.index();render()}catch{list.textContent='Не удалось загрузить список. Откройте каталог через меню.'}
+  }
+  function open(name) {
+    const template=document.querySelector('template#'+name);
+diff --git a/styles.css b/styles.css
+index 5b38e1f..d98c26b 100644
+--- a/styles.css
++++ b/styles.css
+@@ -720,3 +720,8 @@ dialog:has(.sample-gallery){padding:20px 24px;width:min(94%,940px);max-height:96
+ .pagehead+.otk-contact{margin:-12px 0 28px;font-size:clamp(16px,1.3vw,20px)}
+ .otk-contact a{white-space:nowrap;color:#c73709}
+ .otk-contact a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
++
++/* The product photo opens alongside the existing interactive 3D sample. */
++.published-photo{margin-top:12px;display:inline-flex;align-items:center;gap:12px;font-size:16px}
++.published-photo img{width:64px;height:64px;object-fit:contain;background:var(--fog);border:1px solid var(--line);border-radius:8px}
++.published-photo:is(:hover,:focus-visible) img{border-color:var(--accent)}
