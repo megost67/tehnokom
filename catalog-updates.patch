@@ -297,10 +297,10 @@ index 2fc12a9..cd98bd8 100644
   function open(name) {
     const template=document.querySelector('template#'+name);
 diff --git a/styles.css b/styles.css
-index 5b38e1f..d98c26b 100644
+index 5b38e1f..9a3bfb8 100644
 --- a/styles.css
 +++ b/styles.css
-@@ -720,3 +720,8 @@ dialog:has(.sample-gallery){padding:20px 24px;width:min(94%,940px);max-height:96
+@@ -720,3 +720,42 @@ dialog:has(.sample-gallery){padding:20px 24px;width:min(94%,940px);max-height:96
  .pagehead+.otk-contact{margin:-12px 0 28px;font-size:clamp(16px,1.3vw,20px)}
  .otk-contact a{white-space:nowrap;color:#c73709}
  .otk-contact a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
@@ -309,3 +309,227 @@ index 5b38e1f..d98c26b 100644
 +.published-photo{margin-top:12px;display:inline-flex;align-items:center;gap:12px;font-size:16px}
 +.published-photo img{width:64px;height:64px;object-fit:contain;background:var(--fog);border:1px solid var(--line);border-radius:8px}
 +.published-photo:is(:hover,:focus-visible) img{border-color:var(--accent)}
++
++/* Cap choice and colour share the same product preview. */
++.cap-picker{padding:14px clamp(12px,1.35vw,23px) 12px;border-top:1px solid #e9ebed;container-type:inline-size}
++.cap-picker .caps-heading{gap:4px 10px}
++.cap-picker h2{font-size:21px}
++.cap-picker .backlink,.cap-more a{font-size:14px;color:#c23708;font-weight:700}
++.cap-picker a:hover{text-decoration:underline;text-underline-offset:3px}
++.cap-choices{display:flex;gap:10px;margin-top:12px}
++.cap-choices button{position:relative;display:grid;grid-template-columns:clamp(48px,14cqw,68px) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:9px;flex:1;min-width:0;align-items:end;text-align:left;border-radius:9px;padding:5px 8px;line-height:1.28;background:#f3f5f7;border:1px solid #e2e6e9}
++.cap-choices img{grid-row:1/3;align-self:center;width:100%;height:auto;object-fit:contain}
++.cap-choices strong{font-size:16px;font-weight:800}
++.cap-choices small{align-self:start;margin-top:2px;color:#535960;font-size:14px}
++.cap-choices button:hover{border-color:var(--accent)}
++.cap-choices button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#fff7f2}
++.cap-choices button[aria-pressed=true]:after{content:'';position:absolute;top:10px;right:11px;width:5px;height:10px;transform:rotate(45deg);border:solid #d73804;border-width:0 2px 2px 0}
++.cap-more{display:flex;align-items:center;justify-content:space-between;gap:2px 10px;flex-wrap:wrap;margin-top:9px}
++.cap-more .footnote,.cap-picker>.footnote{font-size:13px;text-align:left}
++.cap-more .footnote{margin:0}
++.cap-more a{display:block;padding:2px 0;background:none;line-height:1.4;border-radius:0}
++.cap-more a:hover{box-shadow:none}
++.cap-more a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
++.cap-picker .cap-links{grid-template-columns:1fr;margin-top:9px}
++.cap-picker .cap-links img{width:62px}
++@container(max-width:390px){
++ .cap-picker h2{font-size:19px}
++ .cap-choices{gap:7px;margin-top:9px}
++ .cap-choices button{grid-template-columns:42px minmax(0,1fr);column-gap:5px;padding:9px 5px}
++ .cap-choices button[aria-pressed=true]:after{right:9px;top:9px}
++ .cap-choices small{font-size:13px}
++}
++@container(max-width:310px){
++ .cap-choices button:not(:only-child){grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;row-gap:2px}
++ .cap-choices button:not(:only-child) img{grid-row:1;width:44px}
++}
+diff --git a/techno.js b/techno.js
+index 72410ae..a58dff5 100644
+--- a/techno.js
++++ b/techno.js
+@@ -26,6 +26,97 @@ window.technokomSamples=(options)=>{
+    groups.get(key).push(stage);
+  }
+  for(const [key,stages] of groups)configure(key,stages);
++ // Enhance the existing accessory links. Without JS the product links remain usable.
++ function capPicker(widget,fits,tentative){
++   const section=document.querySelector('.caps-related');
++   if(!section)return;
++   const bySize=new Map();
++   for(const link of section.querySelectorAll('a.cap-link')){
++     const size=Number(link.pathname.match(/\/kryshka-(\d+)(?:-|\/)/)?.[1]);
++     if(fits.includes(size))bySize.set(size,link);
++   }
++   if(bySize.size!==fits.length)return;
++   const title=section.querySelector('h2'),note=section.querySelector('.footnote');
++   const links=section.querySelector('.cap-links');
++   section.className='cap-picker';
++   title.textContent=tentative?'Диаметр уточняется':'Крышка для канистры';
++   section.querySelector('.backlink svg')?.remove();
++   widget.querySelector('.spin-stage').after(section);
++   if(tentative){
++     note.textContent='Крышка 38 мм показана для примера. Уточните диаметр и резьбу при заказе.';
++     return;
++   }
++   const choices=document.createElement('div');
++   choices.className='cap-choices';
++   choices.setAttribute('role','group');
++   choices.setAttribute('aria-label','Крышка и диаметр горловины');
++   const caption={38:'С вкладышем',50:'Телескоп',55:'С кольцом'};
++   for(const [size,link] of bySize){
++     const button=widget.querySelector('[data-neck="'+size+'"]')||document.createElement('button');
++     button.type='button';
++     button.dataset.neck=size;
++     const name=document.createElement('strong'),kind=document.createElement('small');
++     name.textContent=size+' мм';
++     kind.textContent=caption[size]||'Винтовая';
++     const photo=link.querySelector('img');
++     photo.loading='eager';
++     button.replaceChildren(photo,name,kind);
++     choices.append(button);
++     link.querySelector('svg')?.remove();
++     link.prepend('Открыть в 3D ');
++   }
++   widget.querySelector('.neck-line')?.remove();
++   links.className='cap-more';
++   note.textContent='Перед заказом уточните резьбу.';
++   links.prepend(note);
++   links.before(choices);
++   return picked=>{
++     const link=bySize.get(picked.neck);
++     for(const a of bySize.values())a.hidden=a!==link;
++     const url=new URL(link.href);
++     url.searchParams.set('cap',picked.cap);
++     link.href=url;
++     return link.querySelector('span').textContent;
++   };
++ }
++ // The 50 mm CAD variants have a plain placeholder. Seat the catalogue telescope
++ // on its retaining ring, leaving the body and the neck of each variant intact.
++ function mountTelescope(container,lid){
++   function mesh(raw,paint){
++     const [count,total]=new Uint32Array(raw,0,2);
++     const v=new Int16Array(raw,8,count*8),indices=new Uint32Array(raw,8+count*16,total);
++     let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity;
++     for(let i=0;i<v.length;i+=8){
++       if(!paint.includes(v[i+6]&255))continue;
++       x0=Math.min(x0,v[i]);x1=Math.max(x1,v[i]);
++       y0=Math.min(y0,v[i+1]);y1=Math.max(y1,v[i+1]);z0=Math.min(z0,v[i+2]);
++     }
++     return {count,indices,v,x:(x0+x1)/2,y:(y0+y1)/2,z:z0,width:x1-x0};
++   }
++   const base=mesh(container,[1,2]),top=mesh(lid,[39]);
++   if(!(base.width>0&&top.width>0))return container;
++   const scale=base.width/top.width;
++   const count=base.count+top.count;
++   const out=new ArrayBuffer(8+count*16+(base.indices.length+top.indices.length)*4);
++   const v=new Int16Array(out,8,count*8),indices=new Uint32Array(out,8+count*16);
++   v.set(base.v);v.set(top.v,base.v.length);
++   for(let i=base.v.length;i<v.length;i+=8){
++     v[i]=Math.round(base.x+(v[i]-top.x)*scale);
++     v[i+1]=Math.round(base.y+(v[i+1]-top.y)*scale);
++     v[i+2]=Math.round(base.z+(v[i+2]-top.z)*scale);
++     // Keep the spout neutral and colour only the outer cover.
++     v[i+6]=(v[i+6]&~255)|((v[i+6]&255)===40?29:1);
++   }
++   let n=0;
++   for(let i=0;i<base.indices.length;i+=3){
++     const id=base.indices[i],mat=v[id*8+6]&255;
++     if(mat===1||mat===2)continue;
++     indices[n++]=id;indices[n++]=base.indices[i+1];indices[n++]=base.indices[i+2];
++   }
++   for(const id of top.indices)indices[n++]=base.count+id;
++   new Uint32Array(out,0,2).set([count,n]);
++   return out.slice(0,8+count*16+n*4);
++ }
+  function configure(key,stages){
+    const first=stages[0];
+    const screen=!!first.dataset.screen;
+@@ -51,19 +142,35 @@ window.technokomSamples=(options)=>{
+        if(fits.includes(stored?.neck))picked.neck=stored.neck;
+      }catch{}
+      if(first.dataset.techno==='full'){
+-       const desired=Number(new URLSearchParams(location.search).get('neck'));
++       const query=new URLSearchParams(location.search);
++       if(lid&&query.has('cap')&&capChoices.has(Number(query.get('cap'))))picked.cap=Number(query.get('cap'));
++       const desired=Number(query.get('neck'));
+        if(fits.includes(desired))picked.neck=desired;
+      }
+    }
+    function persist(){try{sessionStorage.setItem(saveKey,JSON.stringify(picked))}catch{}}
+    if(!sample||lid)restore();
+    const widget=(!sample||lid)&&stages.find(stage=>stage.dataset.techno==='full')?.closest('.customizer');
++   const canister=widget&&key.startsWith('kanistra-');
++   const picker=canister&&capPicker(widget,fits,first.dataset.sizeType==='tentative');
++   let capName;
++   function saveFit(){
++     const here=new URL(location.href);
++     here.searchParams.set('neck',picked.neck);
++     try{history.replaceState(history.state,'',here)}catch{}
++     persist();
++   }
+    const views=[];
+    const models=new Map();
+    const modelKey=()=>panel==='printed'&&first.dataset.ink==='green'?'stab-green':variants[first.dataset.fit]||variants[picked.neck];
+    function load(id){
+      if(!models.has(id)){
+-       const data=panel?script('panels.js').then(()=>window.technokomPanel.load(id)):buffer(id);
++       let data=panel?script('panels.js').then(()=>window.technokomPanel.load(id)):buffer(id);
++       if(canister&&id===variants[50]){
++         const original=data;
++         data=Promise.all([original,buffer('cap-50-teleskop')])
++           .then(([body,lid])=>mountTelescope(body,lid)).catch(()=>original);
++       }
+        const print='label' in first.dataset ? loadLabel(id) : null;
+        models.set(id,Promise.all([data,print]).catch(err=>{models.delete(id);throw err}));
+      }
+@@ -193,7 +300,7 @@ window.technokomSamples=(options)=>{
+          if(panel){renderer?.dispose();renderer=null;installed=''}
+          if(!sample&&renderer&&installed&&full){
+            picked.neck=fits.find(n=>variants[n]===installed);
+-           persist();render();
++           saveFit();render();
+            report('Модель не загрузилась. Выберите диаметр ещё раз.');
+          }else{
+            stage.classList.remove('live');
+@@ -272,6 +379,11 @@ window.technokomSamples=(options)=>{
+        button.setAttribute('aria-label',label);button.title=label;
+        button.addEventListener('click',()=>{
+          picked[kind]=id;
++         if(lid&&new URLSearchParams(location.search).has('cap')){
++           const url=new URL(location.href);
++           url.searchParams.set('cap',id);
++           try{history.replaceState(history.state,'',url)}catch{}
++         }
+          persist();
+          render();
+        });
+@@ -289,10 +401,8 @@ window.technokomSamples=(options)=>{
+      const diameters=[...widget.querySelectorAll('[data-neck]')];
+      diameters.forEach(b=>b.addEventListener('click',()=>{
+        picked.neck=Number(b.dataset.neck);
+-       const here=new URL(location.href);
+-       here.searchParams.set('neck',picked.neck);
+-       try{history.replaceState(history.state,'',here)}catch{}
+-       persist();
++       if(picker)part='cap';
++       saveFit();
+        render();
+      }));
+      render=()=>{
+@@ -303,6 +413,7 @@ window.technokomSamples=(options)=>{
+          main.setAttribute('aria-label',choosingCap?'Цвет крышки':'Цвет корпуса');
+          displayed=part;
+        }
++       if(picker)capName=picker(picked);
+        diameters.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.neck)===picked.neck)));
+        controls.forEach(b=>{
+          b.setAttribute('aria-pressed',String(part===b.dataset.part));
+@@ -332,6 +443,7 @@ window.technokomSamples=(options)=>{
+          const state=widget.querySelector('[data-option][aria-pressed=true]');
+          return choice+(state?' Положение — '+state.textContent.toLowerCase()+'.':'');
+        }
++       if(capName)return capName+' — '+capChoices.get(picked.cap).toLowerCase()+'. Цвет корпуса — '+colors[picked.body].label.toLowerCase()+'.';
+        const size=first.dataset.sizeType==='neck'?'Горловина ':'Крышка ';
+        const pending=first.dataset.sizeType==='tentative'?' (уточняется)':'';
+        return size+picked.neck+' мм'+pending+'. Цвет корпуса — '+colors[picked.body].label.toLowerCase()+'. '+choice;
