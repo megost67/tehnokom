@@ -27,6 +27,10 @@ jobs:
           for part in site images models-a-k models-l-z; do
             unzip -qo "$part.zip" -d public
           done
+          # Apply the editor integration to legacy bundles. New builds already include it.
+          if ! grep -q 'technokomPublished' public/main.js; then
+            git apply --directory=public catalog-updates.patch
+          fi
           test -s public/index.html
           test -s public/soglasovanie/index.html
           test -s public/catalog.csv
